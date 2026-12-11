@@ -1,0 +1,8 @@
+*.mp4
+*.wav
+*.m4a
+frames/
+info.json
+activity.json
+still_*.jpg
+__pycache__/

@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Caveat;src:url(Caveat.ttf)}@font-face{font-family:Inter;src:url(Inter.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Inter}
+.desk{position:absolute;inset:0;background:linear-gradient(160deg,#c89a68,#a8774a);}
+.desk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(80,45,15,.10) 0 2px,transparent 2px 180px),repeating-linear-gradient(90deg,rgba(255,235,200,.06) 0 1px,transparent 1px 37px)}
+.page{position:absolute;left:90px;top:80px;width:900px;height:1190px;background:#fffdf8;border-radius:6px;box-shadow:0 18px 40px rgba(40,20,5,.35);
+background-image:linear-gradient(90deg,transparent 108px,#e7a0a0 108px,#e7a0a0 110px,transparent 110px,transparent 116px,#e7a0a0 116px,#e7a0a0 118px,transparent 118px),repeating-linear-gradient(180deg,transparent 0 63px,#c9d8ef 63px 65px);background-position:0 0,0 22px}
+.hd{position:absolute;left:150px;right:60px;top:50px;display:flex;justify-content:space-between;font:600 22px Inter;letter-spacing:.12em;color:#55617a}
+.hand{font-family:Caveat;color:#1b2740}
+.sticky{position:absolute;right:40px;top:40px;width:210px;height:190px;background:#f6dc6b;transform:rotate(5deg);box-shadow:0 8px 18px rgba(0,0,0,.25);font:600 38px/1.05 Caveat;color:#3b3320;padding:34px 24px}
+svg{position:absolute}
+.ink{fill:none;stroke:#1b2740;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.red{color:#c0392b}
+</style></head><body>
+<div class="desk"></div>
+<div class="page" id="P"></div>
+<script>
+const S=+location.hash.slice(1)||1;
+const P=document.getElementById('P');
+const hd=`<div class="hd"><span>ROUGH PANNA</span><span>${S} / 3</span></div>`;
+const T=(x,y,size,txt,cls='')=>`<div class="hand ${cls}" style="position:absolute;left:${x}px;top:${y}px;font-size:${size}px;line-height:1.0;font-weight:600">${txt}</div>`;
+if(S===1){P.innerHTML=hd+
+T(150,150,120,'How to use<br>this page')+
+T(150,450,58,'A daily journal, in sketches.<br>One page from a real day,<br>every night.')+
+`<svg width="900" height="560" style="left:0;top:620px" viewBox="0 0 900 560">
+ <g class="ink"><path d="M250 120 L560 90 L600 470 L290 500 Z" fill="#fff" />
+ <path d="M290 170 L555 145 M296 230 L560 205 M302 290 L566 265 M308 350 L540 328"/>
+ <path d="M640 80 L760 380 L745 395 L625 95 Z" fill="#f6d04d"/><path d="M760 380 L770 420 L745 395" fill="#e9c08a"/>
+ <path d="M330 420 q30 -40 60 0 t60 0" /></g>
+ <text x="300" y="545" font-family="Caveat" font-size="44" fill="#55617a" font-weight="600">swipe to see how →</text></svg>`;}
+if(S===2){const it=[
+ ['9 PM','A new page every night','A sketched Reel of my day: the wins,\nthe walks, the not-so-productive bits.'],
+ ['💬','Answer one question','"How was your day?"\nOne line in the comments. That\'s it.'],
+ ['🔖','Save the days you relate to','Come back to a page\nwhen you need it.']];
+ let h=hd+T(150,140,96,'How it works');
+ const icons=[
+ `<circle cx="60" cy="60" r="48" class="ink"/><path class="ink" d="M60 30 V60 L82 74"/>`,
+ `<path class="ink" d="M15 25 h90 v60 h-50 l-25 22 v-22 h-15 z"/><path class="ink" d="M35 50 h50 M35 66 h30"/>`,
+ `<path class="ink" d="M30 15 h60 v95 l-30 -22 l-30 22 z"/>`];
+ it.forEach((r,i)=>{const y=330+i*290;
+  h+=`<svg width="120" height="120" style="left:150px;top:${y}px">${icons[i]}</svg>`;
+  h+=T(300,y-4,56,r[1]);
+  h+=T(300,y+72,44,r[2].replace(/\n/g,'<br>'),'').replace('color:','')});
+ P.innerHTML=h.replaceAll('class="hand "','class="hand" ')+`<style>.hand+.hand{}</style>`;
+ [...P.querySelectorAll('.hand')].forEach((e,i)=>{if(i>1&&i%2===0)e.style.color='#4a5670'});}
+if(S===3){P.innerHTML=hd+
+T(150,140,96,'Your turn')+
+T(150,300,58,'Follow along. Day 1 is up,<br>Day 2 drops tomorrow at 9.')+
+T(150,500,58,'Tell me in the comments:')+
+T(150,580,92,'How was your day?','red')+
+`<svg width="700" height="300" style="left:150px;top:760px" viewBox="0 0 700 300"><g class="ink">
+<rect x="10" y="40" width="120" height="150" fill="#fff" transform="rotate(-8 70 115)"/><rect x="70" y="55" width="120" height="150" fill="#fff" transform="rotate(6 130 130)"/>
+<path d="M240 130 q80 -60 170 0"/><path d="M395 105 l18 25 l-28 10"/>
+<path d="M460 40 h190 v190 h-190 z" fill="#fff"/><path d="M480 90 h150 M480 130 h150 M480 170 h110"/></g>
+<text x="0" y="250" font-family="Caveat" font-size="40" font-weight="600" fill="#55617a">your photos</text><text x="470" y="270" font-family="Caveat" font-size="40" font-weight="600" fill="#55617a">your page</text></svg>`+
+T(150,1060,50,'Coming soon: send your day, I\'ll sketch it.');}
+</script></body></html>
