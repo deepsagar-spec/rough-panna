@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* fonts: copy ../fonts/Caveat.ttf and Inter.ttf beside this file to render */
+@font-face{font-family:Hand;src:url(Caveat.ttf)}@font-face{font-family:Sans;src:url(Inter.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Sans;background:#a8774a}
+.desk{position:absolute;inset:0;background:linear-gradient(160deg,#c89a68,#a8774a)}
+.desk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(80,45,15,.10) 0 2px,transparent 2px 180px),repeating-linear-gradient(90deg,rgba(255,235,200,.06) 0 1px,transparent 1px 37px)}
+.page{position:absolute;left:70px;top:150px;width:940px;height:1640px;background:#fffdf8;border-radius:8px;box-shadow:0 22px 50px rgba(40,20,5,.4);
+background-image:linear-gradient(90deg,transparent 100px,#e7a0a0 100px,#e7a0a0 102px,transparent 102px,transparent 108px,#e7a0a0 108px,#e7a0a0 110px,transparent 110px),repeating-linear-gradient(180deg,transparent 0 63px,#c9d8ef 63px 65px);background-position:0 0,0 30px}
+.hd{position:absolute;left:140px;right:50px;top:44px;display:flex;justify-content:space-between;font:600 22px Sans;letter-spacing:.12em;color:#55617a}
+#title{position:absolute;left:140px;right:50px;top:110px;font:600 82px/1.0 Hand;color:#1b2740}
+.phone{position:absolute;left:170px;top:400px;width:680px;height:920px;border:7px solid #1b2740;border-radius:60px;background:#eef1f6;overflow:hidden;box-shadow:8px 10px 0 rgba(27,39,64,.12)}
+.bar{height:120px;background:#fff;border-bottom:3px solid #1b2740;display:flex;align-items:center;gap:20px;padding:0 34px}
+.av{width:64px;height:64px;border-radius:50%;background:#f6dc6b;border:3px solid #1b2740;display:flex;align-items:center;justify-content:center;font:700 26px Sans;color:#1b2740}
+.nm{font:700 32px Sans;color:#1b2740}.st{font:500 22px Sans;color:#55617a}
+.msgs{position:absolute;left:0;right:0;top:120px;bottom:150px;padding:30px;display:flex;flex-direction:column;gap:20px}
+.b{max-width:540px;padding:22px 28px;border-radius:28px;font:500 40px/1.25 Sans;color:#1b2740;border:3px solid #1b2740}
+.in{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.out{align-self:flex-end;background:#bfe3b4;border-bottom-right-radius:6px}
+.tm{font:500 18px Sans;color:#55617a;margin-top:6px;text-align:right}
+.input{position:absolute;left:24px;right:24px;bottom:30px;min-height:104px;border:3px solid #1b2740;border-radius:52px;background:#fff;display:flex;align-items:center;padding:14px 120px 14px 34px;font:500 36px/1.25 Sans;color:#1b2740}
+.send{position:absolute;right:14px;bottom:14px;width:68px;height:68px;border-radius:50%;background:#1b2740}
+.send::after{content:"";position:absolute;left:24px;top:20px;border-left:26px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.caret{display:inline-block;width:3px;height:38px;background:#1b2740;margin-left:2px;vertical-align:middle}
+.ph{color:#9aa3b5}
+#cap{position:absolute;left:130px;right:40px;top:1360px;font:600 76px/1.0 Hand;color:#c2492f;text-align:center;opacity:0}
+.sticky{position:absolute;right:60px;top:40px;width:220px;height:190px;background:#f6dc6b;transform:rotate(6deg);box-shadow:0 8px 18px rgba(0,0,0,.25);font:600 40px/1.05 Hand;color:#3b3320;padding:38px 26px;z-index:5}
+</style></head><body>
+<div class="desk"></div>
+<div class="sticky">you're doing<br>fine :)</div>
+<div class="page">
+<div class="hd"><span>ROUGH PANNA · DAY 4</span><span>DATE 11 · 12</span></div>
+<div id="title">When Mummy asks<br>what you did all day…</div>
+<div class="phone">
+<div class="bar"><div class="av">M</div><div><div class="nm">Mummy</div><div class="st" id="st">online</div></div></div>
+<div class="msgs" id="msgs">
+<div class="b in" id="m1">Beta, aaj pura din kya kiya?<div class="tm">8:47 PM</div></div>
+</div>
+<div class="input"><span id="txt"></span><span class="caret" id="car"></span></div><div class="send"></div>
+</div>
+<div id="cap">We've all sent this text.<div style="font-size:50px;line-height:1.1;color:#1b2740;margin-top:22px">Send it to the one who says<br>"bas wahi same" every day.</div></div>
+</div>
+<script>
+const drafts=["Potential clients ne ghost kar diya.","Socha phir se job ke liye apply karun…","Productive hone ki koshish ki. Bas reels dekhi."];
+const FINAL="Bas wahi same.";
+const CPS=22, HOLD=0.9, DEL=0.45;
+const tl=[];let t=0.9;
+for(const d of drafts){tl.push({k:'type',s:d,a:t,b:t+d.length/CPS});t+=d.length/CPS;tl.push({k:'hold',s:d,a:t,b:t+HOLD});t+=HOLD;tl.push({k:'del',s:d,a:t,b:t+DEL});t+=DEL+0.35;}
+tl.push({k:'type',s:FINAL,a:t,b:t+FINAL.length/CPS*1.4});t+=FINAL.length/CPS*1.4+0.5;
+const SENT=t; t+=1.0; const REPLY=t; t+=1.6; const CAP=t; t+=3.2;
+window.DUR=Math.round(t*100)/100;window.SENT=SENT;window.REPLY=REPLY;window.CAP=CAP;
+window.KEYS=[];tl.forEach(x=>{if(x.k==='type'){const n=x.s.length;for(let i=0;i<n;i++)KEYS.push(x.a+(x.b-x.a)*i/n)}});
+const txt=document.getElementById('txt'),car=document.getElementById('car'),msgs=document.getElementById('msgs'),cap=document.getElementById('cap'),st=document.getElementById('st');
+let sentEl=null,repEl=null;
+window.render=function(T){
+ let s='';
+ for(const x of tl){if(T>=x.a&&T<x.b){const p=(T-x.a)/(x.b-x.a);s=x.k==='type'?x.s.slice(0,Math.round(x.s.length*p)):x.k==='hold'?x.s:x.s.slice(0,Math.round(x.s.length*(1-p)));}
+  else if(T>=x.b&&x.k==='type'&&x.s===FINAL&&T<SENT)s=x.s;}
+ if(T>=SENT)s='';
+ txt.innerHTML=s?s.replace(/&/g,'&amp;').replace(/</g,'&lt;'):'<span class="ph">Message</span>';
+ car.style.opacity=(Math.floor(T*2.2)%2===0)?1:0;
+ st.textContent=(T>0.9&&T<SENT)?'online':'online';
+ if(T>=SENT&&!sentEl){sentEl=document.createElement('div');sentEl.className='b out';sentEl.innerHTML=FINAL+'<div class="tm">8:49 PM  ✓✓</div>';msgs.appendChild(sentEl);}
+ if(T<SENT&&sentEl){sentEl.remove();sentEl=null;}
+ if(sentEl){const p=Math.min(1,(T-SENT)/0.25);sentEl.style.transform=`translateY(${(1-p)*40}px)`;sentEl.style.opacity=p;}
+ if(T>=REPLY&&!repEl){repEl=document.createElement('div');repEl.className='b in';repEl.innerHTML='Accha. Khana kha liya?<div class="tm">8:49 PM</div>';msgs.appendChild(repEl);}
+ if(T<REPLY&&repEl){repEl.remove();repEl=null;}
+ if(repEl){const p=Math.min(1,(T-REPLY)/0.25);repEl.style.transform=`translateY(${(1-p)*40}px)`;repEl.style.opacity=p;}
+ const cp=Math.max(0,Math.min(1,(T-CAP)/0.5));cap.style.opacity=cp;cap.style.transform=`scale(${1.15-0.15*cp})`;
+};
+window.ready=true;
+</script></body></html>
